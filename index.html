@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+<title>拨穗礼成 · 毕业快乐</title>
+<!-- Open Graph / WeChat share preview -->
+<meta property="og:title" content="拨穗礼成 · 毕业快乐">
+<meta property="og:description" content="从右到左，是四年青春的收束。来为我拨穗吧 🎓">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="拨穗礼成">
+<meta property="og:image" content="https://placehold.co/600x400/0f0e17/c9a96e?text=🎓+拨穗礼成">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0f0e17;
+    --navy-light: #1a1932;
+    --gold: #c9a96e;
+    --gold-light: #e0c78a;
+    --cream: #f5f0eb;
+    --rose: #e8c4b8;
+    --white: #ffffff;
+    --font-cn: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-en: "Georgia", "Times New Roman", serif;
+  }
+
+  body {
+    font-family: var(--font-cn);
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── Ambient Background ── */
+  .ambient-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .ambient-layer .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+  .ambient-layer .orb:nth-child(1) {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #c9a96e, transparent);
+    top: -80px; right: -80px;
+    animation-delay: 0s;
+  }
+  .ambient-layer .orb:nth-child(2) {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, #a78bfa, transparent);
+    bottom: 10%; left: -60px;
+    animation-delay: -4s;
+  }
+  .ambient-layer .orb:nth-child(3) {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #e8c4b8, transparent);
+    top: 50%; left: 40%;
+    animation-delay: -8s;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(30px, -40px) scale(1.15); }
+    66%  { transform: translate(-20px, 30px) scale(0.9); }
+  }
+
+  /* ── Floating Petals ── */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    font-size: 24px;
+    animation: petalFall linear infinite;
+    opacity: 0.35;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+    10%  { opacity: 0.4; }
+    90%  { opacity: 0.15; }
+    100% { transform: translateY(105vh) rotate(720deg) translateX(80px); opacity: 0; }
+  }
+
+  /* ── Main Container ── */
+  .container {
+    position: relative; z-index: 1;
+    max-width: 480px; margin: 0 auto;
+    padding: 20px 24px 40px;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center; padding-top: 30px;
+  }
+  .header .year-badge {
+    display: inline-block;
+    font-family: var(--font-en);
+    font-size: 13px; letter-spacing: 0.25em;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 20px; border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 44px; font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--rose) 50%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 14px; color: rgba(245,240,235,0.5);
+    letter-spacing: 0.15em;
+  }
+
+  /* ── Cap Game ── */
+  .game-area {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; margin: 10px 0;
+  }
+  .cap-stage {
+    position: relative;
+    width: 260px; height: 260px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* SVG Cap */
+  .cap-svg { width: 240px; height: 180px; position: relative; z-index: 2; }
+
+  /* Tassel — separate DOM element for independent rotation */
+  .tassel-group {
+    position: absolute;
+    /* pivot aligned with the button on the cap */
+    top: 85px; left: 50%; margin-left: -1px;
+    width: 2px; height: 110px;
+    transform-origin: top center;
+    z-index: 5;
+    transition: transform 0.15s ease-out;
+    pointer-events: auto;
+    cursor: grab;
+  }
+  .tassel-group.dragging { transition: none; }
+  .tassel-group.complete { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .tassel-string {
+    width: 1.5px; height: 85px;
+    background: linear-gradient(to bottom, #d4a574, #c9a96e);
+    margin: 0 auto; border-radius: 1px;
+  }
+  .tassel-tuft {
+    width: 18px; height: 28px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #c9a96e 0%, #e0c78a 40%, #b8935a 100%);
+    border-radius: 2px 2px 8px 8px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(201,169,110,0.3);
+  }
+  .tassel-tuft::after {
+    content: '';
+    position: absolute; bottom: 1px; left: 3px; right: 3px;
+    height: 6px;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 1px, rgba(0,0,0,0.15) 1px, rgba(0,0,0,0.15) 2px
+    );
+  }
+  .tassel-tuft::before {
+    content: '';
+    position: absolute; top: -3px; left: 2px; right: 2px; height: 4px;
+    background: #a07840; border-radius: 1px;
+  }
+
+  /* Touch hit area extension */
+  .tassel-hitarea {
+    position: absolute;
+    top: 40px; left: -35px; right: -35px; bottom: -15px;
+    cursor: grab;
+  }
+  .tassel-group:active .tassel-hitarea { cursor: grabbing; }
+
+  /* Glow ring that appears when approaching target */
+  .tassel-glow {
+    position: absolute;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.4), transparent);
+    top: 28px; left: 50%; transform: translateX(-50%);
+    opacity: 0; transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .tassel-glow.active { opacity: 1; }
+
+  .instruction {
+    margin-top: 8px; font-size: 14px;
+    color: rgba(245,240,235,0.55);
+    letter-spacing: 0.1em;
+    animation: instructionPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes instructionPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+  .instruction.done { animation: none; color: var(--gold); opacity: 1; }
+
+  /* ── Progress Dots ── */
+  .progress-hint {
+    display: flex; gap: 8px; align-items: center;
+    margin-top: 6px;
+  }
+  .progress-hint .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(245,240,235,0.2);
+    transition: all 0.3s;
+  }
+  .progress-hint .dot.right { background: var(--gold); }
+  .progress-hint .dot.left {}
+  .progress-hint .arrow-hint {
+    font-size: 16px; color: rgba(245,240,235,0.4);
+    animation: arrowBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-6px); }
+  }
+
+  /* ── Celebration Section ── */
+  .celebration-section {
+    text-align: center; padding: 20px 0 40px;
+    display: none; flex-direction: column; align-items: center;
+    animation: fadeInUp 0.7s ease-out;
+  }
+  .celebration-section.show {
+    display: flex;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .congrats-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,169,110,0.12);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 10px 28px; border-radius: 30px;
+    margin-bottom: 20px;
+    animation: badgeShine 3s ease-in-out infinite;
+  }
+  @keyframes badgeShine {
+    0%, 100% { box-shadow: 0 0 20px rgba(201,169,110,0.1); }
+    50% { box-shadow: 0 0 40px rgba(201,169,110,0.25); }
+  }
+  .congrats-badge .icon { font-size: 28px; }
+  .congrats-badge .text {
+    font-size: 18px; font-weight: 600;
+    color: var(--gold-light); letter-spacing: 0.08em;
+  }
+
+  .congrats-msg {
+    font-size: 15px; color: rgba(245,240,235,0.6);
+    margin-bottom: 30px; line-height: 1.8;
+  }
+
+  /* ── Photo Display ── */
+  .photo-card {
+    width: 100%; max-width: 340px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 20px; padding: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+  }
+  .photo-frame {
+    width: 100%; aspect-ratio: 3/4;
+    border-radius: 12px; overflow: hidden;
+    background: rgba(255,255,255,0.03);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; cursor: pointer;
+    border: 1px dashed rgba(255,255,255,0.12);
+    transition: border-color 0.3s;
+  }
+  .photo-frame:hover { border-color: var(--gold); }
+  .photo-frame.has-photo { border: 1px solid rgba(201,169,110,0.2); }
+
+  .photo-placeholder {
+    text-align: center; color: rgba(245,240,235,0.3);
+    transition: opacity 0.3s;
+  }
+  .photo-placeholder .ph-icon {
+    font-size: 48px; display: block; margin-bottom: 10px;
+  }
+  .photo-placeholder .ph-text {
+    font-size: 13px; letter-spacing: 0.05em;
+  }
+  .photo-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+  }
+  .photo-frame .photo-overlay {
+    position: absolute; top: 10px; right: 12px;
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.4); padding: 3px 10px;
+    border-radius: 10px; pointer-events: none;
+  }
+  .photo-label {
+    margin-top: 12px; font-size: 13px;
+    color: rgba(245,240,235,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Action Buttons ── */
+  .actions {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn {
+    font-family: var(--font-cn);
+    font-size: 14px; letter-spacing: 0.08em;
+    padding: 12px 28px; border-radius: 30px;
+    border: none; cursor: pointer;
+    transition: all 0.3s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #c9a96e, #b8935a);
+    color: var(--navy); font-weight: 600;
+    box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+  }
+  .btn-primary:active { transform: scale(0.96); }
+  .btn-ghost {
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(245,240,235,0.25);
+  }
+  .btn-ghost:active { background: rgba(255,255,255,0.05); }
+
+  /* ── Confetti Canvas ── */
+  #confettiCanvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 10;
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%);
+    background: rgba(201,169,110,0.9); color: var(--navy);
+    padding: 10px 24px; border-radius: 24px;
+    font-size: 13px; font-weight: 600;
+    z-index: 100; pointer-events: none;
+    opacity: 0; transition: opacity 0.4s, transform 0.4s;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+
+  /* ── Responsive ── */
+  @media (max-width: 380px) {
+    .header h1 { font-size: 36px; }
+    .cap-svg { width: 200px; height: 150px; }
+    .cap-stage { width: 220px; height: 220px; }
+    .tassel-group { top: 72px; height: 95px; }
+    .tassel-string { height: 72px; }
+    .tassel-tuft { width: 15px; height: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ambient -->
+<div class="ambient-layer">
+  <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+</div>
+<div id="petalContainer"></div>
+
+<!-- Main -->
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="year-badge">Class of 2026</div>
+    <h1>拨穗礼成</h1>
+    <p class="subtitle">前程似锦 · 未来可期</p>
+  </div>
+
+  <!-- Game -->
+  <div class="game-area" id="gameArea">
+    <div class="cap-stage" id="capStage">
+      <!-- Graduation Cap SVG -->
+      <svg class="cap-svg" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a2948"/>
+            <stop offset="100%" stop-color="#1a1932"/>
+          </linearGradient>
+          <linearGradient id="skullGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1f1e3a"/>
+            <stop offset="100%" stop-color="#121124"/>
+          </linearGradient>
+          <linearGradient id="boardTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#353355"/>
+            <stop offset="100%" stop-color="#1e1d35"/>
+          </linearGradient>
+        </defs>
+        <!-- Mortarboard shadow -->
+        <ellipse cx="120" cy="116" rx="82" ry="12" fill="rgba(0,0,0,0.25)"/>
+        <!-- Skull cap -->
+        <path d="M62,82 Q62,142 120,148 Q178,142 178,82" fill="url(#skullGrad)"/>
+        <!-- Skull cap band -->
+        <path d="M62,82 Q120,96 178,82" stroke="#c9a96e" stroke-width="2.5" fill="none" opacity="0.7"/>
+        <!-- Mortarboard bottom face -->
+        <path d="M28,68 L72,55 L168,55 L212,68 L168,82 L72,82 Z" fill="url(#boardGrad)"/>
+        <!-- Mortarboard top surface -->
+        <path d="M28,68 L72,52 L168,52 L212,68 L168,68 L72,68 Z" fill="url(#boardTop)"/>
+        <!-- Board edge line -->
+        <line x1="72" y1="52" x2="72" y2="68" stroke="#3a3858" stroke-width="0.8"/>
+        <line x1="168" y1="52" x2="168" y2="68" stroke="#3a3858" stroke-width="0.8"/>
+        <!-- Edge highlight -->
+        <path d="M28,68 L72,52 L168,52 L212,68" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none"/>
+        <!-- Button on top -->
+        <circle cx="120" cy="59" r="5" fill="#c9a96e"/>
+        <circle cx="120" cy="58" r="2" fill="#e0c78a" opacity="0.6"/>
+        <!-- Subtle board texture lines -->
+        <path d="M90,55 L90,66 M140,55 L140,66 M110,53 L110,65 M130,53 L130,65" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+      </svg>
+
+      <!-- Interactive Tassel -->
+      <div class="tassel-group" id="tasselGroup">
+        <div class="tassel-glow" id="tasselGlow"></div>
+        <div class="tassel-string"></div>
+        <div class="tassel-tuft"></div>
+        <div class="tassel-hitarea" id="tasselHitarea"></div>
+      </div>
+    </div>
+
+    <p class="instruction" id="instruction">👆 向左拨动流苏</p>
+
+    <div class="progress-hint">
+      <span class="dot right" id="dotRight"></span>
+      <span class="arrow-hint">◁</span>
+      <span class="dot left" id="dotLeft"></span>
+    </div>
+  </div>
+
+  <!-- Celebration (hidden) -->
+  <div class="celebration-section" id="celebrationSection">
+    <div class="congrats-badge">
+      <span class="icon">🎓</span>
+      <span class="text">拨穗礼成</span>
+    </div>
+    <p class="congrats-msg">
+      从右到左，是四年青春的收束<br>
+      也是下一段旅程的开篇
+    </p>
+
+    <div class="photo-card">
+      <div class="photo-frame" id="photoFrame">
+        <img id="photoDisplay" src="" alt="毕业纪念" style="display:none">
+        <div class="photo-placeholder" id="photoPlaceholder">
+          <span class="ph-icon">📷</span>
+          <span class="ph-text">点击上传毕业照</span>
+        </div>
+        <div class="photo-overlay" id="photoOverlay" style="display:none">毕业纪念</div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </div>
+      <p class="photo-label" id="photoLabel">点击相框上传你的毕业照片</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="shareBtn">📤 分享给好友</button>
+      <button class="btn btn-ghost" id="replayBtn">🔄 再拨一次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confetti Canvas -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────
+// DOM refs
+// ─────────────────────────────────────
+const tasselGroup   = document.getElementById('tasselGroup');
+const tasselHitarea = document.getElementById('tasselHitarea');
+const tasselGlow    = document.getElementById('tasselGlow');
+const capStage      = document.getElementById('capStage');
+const instruction   = document.getElementById('instruction');
+const gameArea      = document.getElementById('gameArea');
+const celebSection  = document.getElementById('celebrationSection');
+const confettiCanvas = document.getElementById('confettiCanvas');
+const ctx = confettiCanvas.getContext('2d');
+const photoFrame    = document.getElementById('photoFrame');
+const photoDisplay  = document.getElementById('photoDisplay');
+const photoPlaceholder = document.getElementById('photoPlaceholder');
+const photoOverlay  = document.getElementById('photoOverlay');
+const photoInput    = document.getElementById('photoInput');
+const photoLabel    = document.getElementById('photoLabel');
+const toast         = document.getElementById('toast');
+
+// ─────────────────────────────────────
+// State
+// ─────────────────────────────────────
+const RIGHT_ANGLE  = 52;   // starting angle (degrees, right side)
+const LEFT_ANGLE   = -48;  // target angle (degrees, left side)
+const COMPLETE_THRESHOLD = -32; // angle below which tassel is "done"
+
+let currentAngle = RIGHT_ANGLE;
+let isDragging = false;
+let gameComplete = false;
+let dragStartX = 0;
+let dragStartAngle = 0;
+
+// ─────────────────────────────────────
+// Apply angle to tassel element
+// ─────────────────────────────────────
+function setTasselAngle(deg, animate = false) {
+  if (animate) {
+    tasselGroup.classList.remove('dragging');
+    tasselGroup.classList.add('complete');
+  } else {
+    tasselGroup.classList.add('dragging');
+    tasselGroup.classList.remove('complete');
+  }
+  tasselGroup.style.transform = `rotate(${deg}deg)`;
+  currentAngle = deg;
+}
+
+// Update glow intensity based on proximity to target
+function updateGlow() {
+  // Map angle: RIGHT_ANGLE → 0 glow, LEFT_ANGLE → 1 glow
+  const range = RIGHT_ANGLE - LEFT_ANGLE;
+  const progress = (RIGHT_ANGLE - currentAngle) / range; // 0 to 1 as we go left
+  const clamped = Math.max(0, Math.min(1, progress));
+  if (clamped > 0.5) {
+    tasselGlow.classList.add('active');
+    tasselGlow.style.opacity = (clamped - 0.5) * 2;
+  } else {
+    tasselGlow.classList.remove('active');
+    tasselGlow.style.opacity = 0;
+  }
+  // Update dots
+  document.getElementById('dotRight').style.background =
+    clamped < 0.5 ? 'var(--gold)' : `rgba(201,169,110,${1 - clamped * 1.2})`;
+  document.getElementById('dotLeft').style.background =
+    clamped > 0.5 ? 'var(--gold)' : `rgba(201,169,110,${clamped * 1.5})`;
+}
+
+// ─────────────────────────────────────
+// Get pivot point in page coordinates
+// ─────────────────────────────────────
+function getPivot() {
+  const rect = tasselGroup.getBoundingClientRect();
+  // transform-origin is top center
+  return {
+    x: rect.left + rect.width / 2,
+    y: rect.top
+  };
+}
+
+function getAngleFromPoint(clientX, clientY) {
+  const pivot = getPivot();
+  const dx = clientX - pivot.x;
+  const dy = clientY - pivot.y;
+  // angle from vertical: 0 = straight down, + = right, - = left
+  let angle = Math.atan2(dx, dy) * 180 / Math.PI;
+  // Clamp
+  angle = Math.max(LEFT_ANGLE - 5, Math.min(RIGHT_ANGLE + 15, angle));
+  // But never more right than starting position during normal drag
+  angle = Math.min(RIGHT_ANGLE, angle);
+  return angle;
+}
+
+// ─────────────────────────────────────
+// Drag handlers
+// ─────────────────────────────────────
+function onDragStart(e) {
+  if (gameComplete) return;
+  e.preventDefault();
+  isDragging = true;
+  dragStartAngle = currentAngle;
+
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  dragStartX = clientX;
+
+  // Also capture start angle from pivot for more responsive feel
+  const startAngle = getAngleFromPoint(clientX, clientY);
+  dragStartAngle = startAngle;
+
+  setTasselAngle(startAngle, false);
+  tasselGroup.style.cursor = 'grabbing';
+  instruction.style.opacity = '0.6';
+}
+
+function onDragMove(e) {
+  if (!isDragging || gameComplete) return;
+  e.preventDefault();
+
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+  const angle = getAngleFromPoint(clientX, clientY);
+  setTasselAngle(angle, false);
+  updateGlow();
+
+  // Check if approaching target for haptic-like feedback
+  if (currentAngle < COMPLETE_THRESHOLD && !gameComplete) {
+    instruction.textContent = '✨ 就快到了...';
+    instruction.style.color = 'var(--gold-light)';
+    instruction.style.opacity = '1';
+  } else if (currentAngle < 0) {
+    instruction.textContent = '👆 继续向左...';
+    instruction.style.color = 'rgba(245,240,235,0.7)';
+    instruction.style.opacity = '1';
+  } else {
+    instruction.textContent = '👆 向左拨动流苏';
+    instruction.style.color = 'rgba(245,240,235,0.55)';
+    instruction.style.opacity = '1';
+  }
+
+  // Visual pulse when approaching threshold
+  if (currentAngle < COMPLETE_THRESHOLD + 8) {
+    const intensity = Math.max(0, (COMPLETE_THRESHOLD + 8 - currentAngle) / 8);
+    tasselGlow.style.opacity = intensity;
+    tasselGlow.classList.add('active');
+  }
+}
+
+function onDragEnd(e) {
+  if (!isDragging) return;
+  isDragging = false;
+  tasselGroup.style.cursor = 'grab';
+
+  if (currentAngle <= COMPLETE_THRESHOLD && !gameComplete) {
+    completeGame();
+  } else if (!gameComplete) {
+    // Spring back to right
+    setTasselAngle(RIGHT_ANGLE, true);
+    updateGlow();
+    instruction.textContent = '👆 向左拨动流苏';
+    instruction.style.color = 'rgba(245,240,235,0.55)';
+    instruction.style.opacity = '1';
+    tasselGlow.classList.remove('active');
+    tasselGlow.style.opacity = 0;
+    document.getElementById('dotRight').style.background = 'var(--gold)';
+    document.getElementById('dotLeft').style.background = 'rgba(245,240,235,0.2)';
+  }
+}
+
+// ─────────────────────────────────────
+// Game completion
+// ─────────────────────────────────────
+function completeGame() {
+  gameComplete = true;
+  setTasselAngle(LEFT_ANGLE, true);
+  tasselGlow.classList.add('active');
+  tasselGlow.style.opacity = '1';
+
+  instruction.textContent = '🎉 拨穗礼成！';
+  instruction.classList.add('done');
+  instruction.style.color = 'var(--gold-light)';
+  instruction.style.opacity = '1';
+  document.getElementById('dotLeft').style.background = 'var(--gold)';
+  document.getElementById('dotRight').style.background = 'rgba(245,240,235,0.15)';
+
+  // Launch confetti
+  launchConfetti();
+
+  // Show celebration section after a brief delay
+  setTimeout(() => {
+    gameArea.style.display = 'none';
+    celebSection.classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 1200);
+}
+
+// ─────────────────────────────────────
+// Confetti system
+// ─────────────────────────────────────
+let particles = [];
+let confettiRunning = false;
+
+const CONFETTI_COLORS = [
+  '#c9a96e', '#e0c78a', '#e8c4b8', '#a78bfa',
+  '#f5f0eb', '#ffd700', '#ff6b9d', '#51cf66',
+  '#4dabf7', '#ffa94d'
+];
+
+function resizeConfetti() {
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+
+function createParticle() {
+  return {
+    x: Math.random() * confettiCanvas.width,
+    y: -20 - Math.random() * confettiCanvas.height * 0.3,
+    w: 6 + Math.random() * 10,
+    h: 3 + Math.random() * 8,
+    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+    vx: (Math.random() - 0.5) * 6,
+    vy: 2 + Math.random() * 6,
+    rotation: Math.random() * 360,
+    rotSpeed: (Math.random() - 0.5) * 15,
+    opacity: 1,
+    life: 1,
+    decay: 0.003 + Math.random() * 0.006,
+    shape: Math.random() > 0.5 ? 'rect' : 'circle'
+  };
+}
+
+function launchConfetti() {
+  resizeConfetti();
+  particles = [];
+  // Initial burst
+  for (let i = 0; i < 120; i++) {
+    particles.push(createParticle());
+  }
+  // Secondary burst after short delay
+  setTimeout(() => {
+    for (let i = 0; i < 60; i++) {
+      const p = createParticle();
+      p.y = confettiCanvas.height * 0.3 + Math.random() * confettiCanvas.height * 0.3;
+      p.vy = -3 - Math.random() * 4;
+      particles.push(p);
+    }
+  }, 400);
+
+  if (!confettiRunning) {
+    confettiRunning = true;
+    animateConfetti();
+  }
+}
+
+function animateConfetti() {
+  if (!confettiRunning) return;
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+  let alive = false;
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.06; // gravity
+    p.vx *= 0.999;
+    p.rotation += p.rotSpeed;
+    p.life -= p.decay;
+
+    if (p.life <= 0 || p.y > confettiCanvas.height + 50) {
+      particles.splice(i, 1);
+      continue;
+    }
+    alive = true;
+
+    ctx.save();
+    ctx.globalAlpha = p.life;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation * Math.PI / 180);
+
+    if (p.shape === 'rect') {
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.w / 2, p.h / 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  if (alive || particles.length > 0) {
+    requestAnimationFrame(animateConfetti);
+  } else {
+    confettiRunning = false;
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  }
+}
+
+// ─────────────────────────────────────
+// Event binding
+// ─────────────────────────────────────
+tasselHitarea.addEventListener('mousedown', onDragStart);
+tasselHitarea.addEventListener('touchstart', onDragStart, { passive: false });
+
+window.addEventListener('mousemove', (e) => {
+  if (isDragging) onDragMove(e);
+});
+window.addEventListener('touchmove', (e) => {
+  if (isDragging) onDragMove(e);
+}, { passive: false });
+
+window.addEventListener('mouseup', onDragEnd);
+window.addEventListener('touchend', onDragEnd);
+window.addEventListener('touchcancel', onDragEnd);
+
+window.addEventListener('resize', resizeConfetti);
+
+// ─────────────────────────────────────
+// Photo upload
+// ─────────────────────────────────────
+photoFrame.addEventListener('click', () => {
+  if (gameComplete || celebSection.classList.contains('show')) {
+    photoInput.click();
+  }
+});
+
+photoInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    photoDisplay.src = ev.target.result;
+    photoDisplay.style.display = 'block';
+    photoPlaceholder.style.display = 'none';
+    photoOverlay.style.display = 'block';
+    photoFrame.classList.add('has-photo');
+    photoFrame.style.border = '1px solid rgba(201,169,110,0.3)';
+    photoLabel.textContent = '点击更换照片';
+    showToast('照片上传成功 ✨');
+  };
+  reader.readAsDataURL(file);
+});
+
+// ─────────────────────────────────────
+// Share
+// ─────────────────────────────────────
+document.getElementById('shareBtn').addEventListener('click', () => {
+  if (navigator.share) {
+    navigator.share({
+      title: '拨穗礼成 · 毕业快乐',
+      text: '我毕业啦！来为我拨穗吧 🎓',
+    }).catch(() => {});
+  } else {
+    // Fallback: copy current URL
+    const url = window.location.href;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('链接已复制，发给好友吧 📋');
+      });
+    } else {
+      showToast('长按屏幕截图分享给好友吧 📸');
+    }
+  }
+});
+
+// ─────────────────────────────────────
+// Replay
+// ─────────────────────────────────────
+document.getElementById('replayBtn').addEventListener('click', () => {
+  resetGame();
+});
+
+function resetGame() {
+  gameComplete = false;
+  isDragging = false;
+  currentAngle = RIGHT_ANGLE;
+  setTasselAngle(RIGHT_ANGLE, true);
+  tasselGlow.classList.remove('active');
+  tasselGlow.style.opacity = 0;
+  instruction.textContent = '👆 向左拨动流苏';
+  instruction.classList.remove('done');
+  instruction.style.color = 'rgba(245,240,235,0.55)';
+  instruction.style.opacity = '1';
+  tasselGroup.style.cursor = 'grab';
+  document.getElementById('dotRight').style.background = 'var(--gold)';
+  document.getElementById('dotLeft').style.background = 'rgba(245,240,235,0.2)';
+
+  gameArea.style.display = '';
+  celebSection.classList.remove('show');
+
+  particles = [];
+  confettiRunning = false;
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─────────────────────────────────────
+// Toast
+// ─────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2000);
+}
+
+// ─────────────────────────────────────
+// Floating petals
+// ─────────────────────────────────────
+function createPetals() {
+  const container = document.getElementById('petalContainer');
+  const petalEmojis = ['🌸', '🍃', '✨', '💫', '🌿'];
+  for (let i = 0; i < 12; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.textContent = petalEmojis[i % petalEmojis.length];
+    petal.style.left = Math.random() * 90 + '%';
+    petal.style.animationDuration = 8 + Math.random() * 14 + 's';
+    petal.style.animationDelay = Math.random() * 12 + 's';
+    petal.style.fontSize = 16 + Math.random() * 16 + 'px';
+    container.appendChild(petal);
+  }
+}
+
+// ─────────────────────────────────────
+// Init
+// ─────────────────────────────────────
+function init() {
+  resizeConfetti();
+  setTasselAngle(RIGHT_ANGLE, false);
+  createPetals();
+}
+
+init();
+</script>
+</body>
+</html>
